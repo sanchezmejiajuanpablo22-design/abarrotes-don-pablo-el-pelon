@@ -1,0 +1,31 @@
+{% extends 'extras/navegacion.html' %}
+{% load static %}
+{% block pag %}
+
+<title>Create Store</title>
+<h1>Crear una nueva Tienda (Store) </h1>
+
+<form method="POST">
+    {% csrf_token %}
+    {{forms.as_p}}
+    <button class="btn">
+        save
+    </button>
+</form>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <input 
+        type="text" 
+        name="kword" 
+        placeholder="Nombre del producto a eliminar" 
+        class="textinp"
+    >
+
+    <button type="submit">Eliminar</button>
+</form>
+
+
+
+{% endblock %}

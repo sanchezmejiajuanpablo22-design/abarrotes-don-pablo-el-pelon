@@ -1,0 +1,20 @@
+{% extends 'extras/navegacion.html' %}
+{% load static %}
+{% block pag %}
+
+<h1>Buscar Tiendas</h1>
+
+<form method="GET">
+    <input type="text" name="kword" placeholder="Buscar por nombre">
+    <button type="submit">Buscar</button>
+</form>
+
+<ul>
+    {% for s in stores %}
+        <li>{{ s.name }} - {{ s.description }}</li>
+    {% empty %}
+        <li>No hay resultados.</li>
+    {% endfor %}
+</ul>
+
+{% endblock %}
